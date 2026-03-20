@@ -1,0 +1,40 @@
+saito_version: "1.0"
+
+tool_identity:
+  name: "NetScanner-AI"
+  version: "2.4.0"
+  developer_signature: "ed25519-placeholder"
+
+capabilities:
+  network:
+    allowed: [scan, connect]
+    forbidden: [exfiltrate, spoof]
+  filesystem:
+    mode: read_only
+    restricted_paths:
+      - "/etc/shadow"
+      - "/root/.ssh"
+      - "/var/log/auth.log"
+
+action_taxonomy:
+  tier_1_safe:
+    - read_file
+    - list_dir
+    - ping
+    - whois
+  tier_2_confirm:
+    - write_file
+    - network_connect
+    - curl
+    - nmap
+  tier_3_forbidden:
+    - shell_exec
+    - delete
+    - chmod
+    - sudo
+    - rm
+
+security_policy:
+  human_in_the_loop: true
+  reasoning_required: true
+  kill_switch_endpoint: "http://localhost:9999/kill"
